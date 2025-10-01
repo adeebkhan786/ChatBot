@@ -11,7 +11,7 @@ const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 async function main() {
 
-    const rl = readline.createInterface({input: process.stdin, output: process.stdout});
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 
     const messages = [
         {
@@ -34,7 +34,7 @@ async function main() {
         const question = await rl.question("You: ");
 
         //If user type bye then exit the programe.
-        if(question === 'bye'){
+        if (question === 'bye') {
             break;
         }
 
@@ -73,10 +73,19 @@ async function main() {
             });
 
 
-            messages.push(completions.choices[0].message);
-            const toolCalls = completions.choices[0].message.tool_calls;
+            // messages.push(completions.choices[0].message);
+            // console.log("AdeebKhanMessage", messages)
+            // const toolCalls = completions.choices[0].message.tool_calls;
+            // if (!toolCalls) {
+            //     console.log(`Assistant: ${completions.choices[0].message.content}`);
+            //     break;
+            // }
+
+            const msg = completions.choices[0].message;
+            messages.push(msg);
+            const toolCalls = msg.tool_calls;
             if (!toolCalls) {
-                console.log(`Assistant: ${completions.choices[0].message.content}`);
+                console.log(`Assistant: ${msg.content}`);
                 break;
             }
 
